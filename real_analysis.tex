@@ -1,0 +1,152 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{top=2cm, bottom=2cm, left=2.5cm, right=2.5cm}
+
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{definition}{Определение}[section]
+\newtheorem{example}{Пример}[section]
+\newtheorem{property}{Свойство}[section]
+\newtheorem{lemma}{Лемма}[section]
+
+\title{Действительный анализ для самых маленьких}
+\author{Холодов Илья}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Введение}
+Данный конспект содержит минимально необходимый теоретический материал для решения задач. Здесь собраны определения, основные свойства и теоремы.
+
+\section{Функции ограниченной вариации (BV)}
+\subsection{Основные определения}
+\begin{definition}[Разбиение и колебание]
+Пусть \( T = \{x_0, x_1, \dots, x_n\} \) -- разбиение отрезка \([a, b]\):
+\( a = x_0 < x_1 < \dots < x_n = b \). Вариацией функции \( f \) по разбиению \( T \) называется
+\[
+V(T; f) = \sum_{k=1}^{n} |f(x_k) - f(x_{k-1})|.
+\]
+\end{definition}
+
+\begin{definition}[Ограниченная вариация]
+Функция \( f \) имеет на \([a, b]\) \textbf{ограниченную вариацию} (\( f \in BV[a, b] \)), если существует константа \( C > 0 \) такая, что для любого разбиения \( T \) выполняется \( V(T; f) \le C \).
+\end{definition}
+
+\begin{definition}[Полная вариация]
+Величина
+\[
+\bigvee_a^b (f) = V_a^b f = \sup_{T} V(T; f)
+\]
+называется \textbf{полной вариацией} функции \( f \) на \([a, b]\).
+\end{definition}
+
+\subsection{Ключевые свойства вариации}
+\begin{property}[Аддитивность]
+Для любой точки \( c \in (a, b) \):
+\[
+V_a^b f = V_a^c f + V_c^b f.
+\]
+\end{property}
+
+\begin{property}[Линейное неравенство]
+Если \( f, g \in BV \), то для любых констант \( \alpha, \beta \):
+\[
+V_a^b (\alpha f + \beta g) \le |\alpha| V_a^b f + |\beta| V_a^b g.
+\]
+\end{property}
+
+\begin{theorem}[Разложение Жордана]
+\( f \in BV[a, b] \) тогда и только тогда, когда её можно представить в виде разности двух неубывающих функций. Одна из конструкций:
+\[
+f(x) = g(x) - h(x), \quad \text{где} \quad g(x) = V_a^x f,\; h(x) = g(x) - f(x).
+\]
+\end{theorem}
+\textit{Следствие:} BV-функция может иметь не более счётного числа точек разрыва, и все они - первого рода.
+
+\section{Интеграл Римана--Стилтьеса}
+\subsection{Определения}
+\begin{definition}[Интегральная сумма]
+Пусть \( f \) определена на \([a, b]\), а \( g \in BV[a, b] \). Рассмотрим размеченное разбиение \( V = \{x_0, \dots, x_n; \xi_1, \dots, \xi_n\} \), где \( \xi_k \in [x_{k-1}, x_k] \). Обозначим \( \Delta_k g = g(x_k) - g(x_{k-1}) \). Сумма
+\[
+\sigma_g(V; f) = \sum_{k=1}^n f(\xi_k) \Delta_k g
+\]
+называется \textbf{интегральной суммой Римана--Стилтьеса}.
+\end{definition}
+
+\begin{definition}[Интеграл]
+Число \( I \) называется интегралом Римана--Стилтьеса \( \int_a^b f\, dg \), если для любого \( \varepsilon > 0 \) существует \( \delta > 0 \) такое, что для любого размеченного разбиения с мелкостью \( \Delta_V < \delta \) выполняется \( |\sigma_g(V; f) - I| < \varepsilon \).
+\end{definition}
+
+\subsection{Условия существования (теоремы)}
+\begin{theorem}[Непрерывная по BV]
+Если \( f \in C[a, b] \) (непрерывна), а \( g \in BV[a, b] \), то интеграл \( \int_a^b f\, dg \) существует.
+\end{theorem}
+
+\begin{definition}[Условие Липшица]
+\( f \in Lip[a, b] \), если существует константа \( C \) такая, что \( |f(x_1) - f(x_2)| \le C |x_1 - x_2| \) для всех \( x_1, x_2 \in [a, b] \).
+\end{definition}
+
+\begin{theorem}[Интегрируемая по Липшицу]
+Если \( f \in \mathcal{R}[a, b] \) (интегрируема по Риману), а \( g \in Lip[a, b] \), то интеграл \( \int_a^b f\, dg \) существует.
+\end{theorem}
+
+\subsection{Свойства интеграла}
+\begin{property}[Линейность по первому аргументу]
+Если \( f_1, f_2 \) интегрируемы по \( g \), то
+\[
+\int_a^b (\alpha_1 f_1 + \alpha_2 f_2)\, dg = \alpha_1 \int_a^b f_1\, dg + \alpha_2 \int_a^b f_2\, dg.
+\]
+\end{property}
+
+\begin{property}[Линейность по второму аргументу]
+Если \( f \) интегрируема по \( g_1 \) и \( g_2 \), то
+\[
+\int_a^b f\, d(\beta_1 g_1 + \beta_2 g_2) = \beta_1 \int_a^b f\, dg_1 + \beta_2 \int_a^b f\, dg_2.
+\]
+\end{property}
+
+\begin{property}[Монотонность]
+Пусть \( g \) - возрастающая функция на \([a, b]\). Если \( f_1(x) \le f_2(x) \) для всех \( x \in [a, b] \), то
+\[
+\int_a^b f_1(x)\, dg(x) \le \int_a^b f_2(x)\, dg(x).
+\]
+\end{property}
+
+\subsection{Вычисление интеграла: специальные случаи}
+\begin{property}[Сведение к интегралу Римана]
+Если \( g \) непрерывно дифференцируема (\( g' \in \mathcal{R} \)), то
+\[
+\int_a^b f(x)\, dg(x) = \int_a^b f(x) g'(x)\, dx,
+\]
+при условии, что интеграл Римана справа существует.
+\end{property}
+
+\begin{property}[Интеграл по ступенчатой функции]
+Если \( g \) имеет скачок величиной \( d_k \) в точке \( c_k \), а функция \( f \) непрерывна в этих точках, то
+\[
+\int_a^b f(x)\, dg(x) = \sum_k f(c_k) d_k + \text{(интеграл по непрерывной части)}.
+\]
+\end{property}
+
+\begin{property}[Интегрирование по частям]
+Если интеграл \( \int_a^b f\, dg \) существует, то существует и \( \int_a^b g\, df \), и выполняется равенство:
+\[
+\int_a^b f(x)\, dg(x) + \int_a^b g(x)\, df(x) = f(b)g(b) - f(a)g(a).
+\]
+\end{property}
+\textit{Полезно для задач, где одна функция проще другой.}
+
+\subsection{Связь с пределами интегральных сумм}
+Если предел суммы
+\[
+\lim_{n \to \infty} \sum_{k=1}^n f(\xi_k) (g(x_k) - g(x_{k-1}))
+\]
+имеет вид, похожий на определение интеграла Стилтьеса, то он равен \( \int_a^b f(x)\, dg(x) \).
+
+\section*{Обратная связь}
+Если хотите дополнить или исправить материал конспекта, можете писать мне в тг: @ilia\_math
+\end{document}
